@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMP Practice · 25 questions</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:#192b47;font:16px/1.55 system-ui,sans-serif}
+header,section,aside,dialog{background:white;border:1px solid #dce3ee}
+header{border-width:0 0 1px}
+.wrap{max-width:1100px;margin:auto;padding:20px;display:flex;align-items:center;gap:12px}
+.logo{background:#324ed1;color:white;padding:7px 10px;border-radius:11px;font-weight:bold}
+strong{font-size:19px;letter-spacing:-.4px}
+small,.muted{color:#576b86;font-size:14px}
+header small{margin-left:auto}
+main.wrap{align-items:flex-start;display:grid;grid-template-columns:1fr 290px;gap:24px;padding-top:5vh}
+section,aside,dialog{border-radius:18px;padding:clamp(18px,3vw,34px);box-shadow:0 5px 16px #17326105}
+aside{padding:22px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+button,label{font:inherit;color:inherit;background:white;cursor:pointer;border:1px solid #cfd9e7;border-radius:10px;padding:10px 16px}
+button{font-size:14px;font-weight:600}
+button:hover:enabled,label:hover{border-color:#3556d6;background:#f5f7ff}
+button:disabled{opacity:.42;cursor:default}
+.primary,.primary:hover:enabled{color:white;background:#3250cf;border-color:#3250cf}
+.tag{color:#304bc1;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+h1{font-size:clamp(19px,2vw,23px);line-height:1.45;letter-spacing:-.45px;margin:22px 0 10px}
+label{margin-top:12px;display:flex;align-items:center;gap:13px;padding:15px;font-size:16px}
+input{position:absolute;opacity:0}
+label:focus-within,button:focus-visible{outline:2px solid #3556d6;outline-offset:3px}
+label b{border-radius:50%;background:#eef2f8;min-width:30px;text-align:center;line-height:30px;font-size:14px}
+label:has(:checked),.done{background:#e8eeff;color:#243faa;border-color:#9bb0fa}
+label:has(:checked) b{background:#3250cf;color:white}
+footer{margin-top:28px;border-top:1px solid #e1e6f0;padding-top:20px}
+progress{display:block;accent-color:#3454d5;width:100%;height:12px;margin:12px 0 20px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}
+nav button{padding:0;aspect-ratio:1;position:relative}
+.current{outline:2px solid #304fc9;outline-offset:1px}
+.flag{background:#fff5d9;color:#894600;border-color:#edba58}
+.mark:after{content:'';position:absolute;top:2px;right:2px;background:#e09812;width:8px;height:8px;border-radius:50%}
+aside>button{width:100%;margin-top:15px}
+.good,label.good:has(input){background:#e3f7ef;border-color:#78c7ab;color:#116247}
+.bad,label.bad:has(input){background:#fff0ee;border-color:#edaaa2;color:#a52e25}
+label:has(:disabled){cursor:default}
+.explain{padding:16px;background:#f3f6fb;border-radius:12px;margin-top:18px}
+a{color:#304bc1}
+dialog{max-width:min(420px,95vw);color:inherit}
+dialog::backdrop{background:#12244466}
+@media(max-width:780px){main.wrap{grid-template-columns:1fr;padding:12px}.wrap{padding:14px}header small{font-size:11px}nav{grid-template-columns:repeat(auto-fit,minmax(36px,1fr))}button{padding:10px}label{padding:12px}}
+</style>
+<header><div class="wrap"><span class="logo">✓</span><strong>PMP Practice</strong><small>PMBOK® Guide · 8th edition</small></div></header>
+<main class="wrap"><section></section><aside></aside></main>
+<dialog><form method="dialog"><strong></strong><p></p><div class="row"><button value="cancel">Cancel</button><button class="primary" value="ok"></button></div></form></dialog>
+<script>
+// Domain | source path under data | scenario | best answer | distractors | rationale
+const bank=`
+Governance|assets-artifacts/project-charter|A sponsor has approved a business case. Two department heads still question whether the project manager has authority to commit their people. What should the project manager ask the sponsor to establish?|A project charter naming the project manager and granting authority|A resource calendar showing when each person is available|A scope baseline describing the approved work packages|A stakeholder register recording each department head’s influence|The charter formally authorizes the project and appoints the project manager. A calendar can show availability, but it cannot grant authority.
+Stakeholders|processes/stakeholders/identify-stakeholders|Halfway through a rollout, the team learns that a regional office will inherit support duties. Nobody from that office was consulted during planning. What should the project manager do first?|Identify the affected people, assess their stake and update the stakeholder register|Send the office the same weekly report that executives receive|Ask the project sponsor to represent the office at future reviews|Add a training work package to the approved scope baseline|Identification continues as the project evolves. Understanding the office’s role informs both engagement and communication decisions.
+Schedule|tools-techniques/rolling-wave-planning|The team understands the first deployment in detail. Later deployments depend on pilot results, but the steering group wants a roadmap now. Which planning approach fits best?|Detail the pilot work and progressively break down later deployments as evidence arrives|Estimate every deployment at the same level of detail using the pilot assumptions|Limit the roadmap to the pilot until all deployment requirements are stable|Keep all deployments at a high level until the end of the pilot|Rolling wave planning gives the team actionable near-term detail and retains a high-level view of uncertain future work.
+Scope|processes/scope/validate-scope|A software release passed internal verification. The customer has yet to confirm that it meets the agreed requirements. Which action should the project manager take next?|Review the verified release with the customer and obtain formal acceptance|Record the release as accepted based on the internal test report|Ask quality assurance to repeat its review of the development process|Close the phase and request customer feedback during handover|Verified deliverables enter Validate Scope. Relevant stakeholders formalize acceptance, producing accepted deliverables. Internal verification alone leaves that step open.
+Finance|tools-techniques/earned-value-analysis|At a reporting date, planned value is $120,000, earned value is $105,000 and actual cost is $100,000. What should the project manager report?|Under budget by $5,000 and behind schedule by $15,000 in earned value terms|Under budget by $20,000 and behind schedule by $15,000 in earned value terms|Over budget by $5,000 and ahead of schedule by $15,000 in earned value terms|Under budget by $5,000 and ahead of schedule by $20,000 in earned value terms|Cost variance is EV − AC = +$5,000. Schedule variance is EV − PV = −$15,000. Comparing actual spending with planned value misses how much work was completed.
+Risk|tools-techniques/probability-and-impact-matrix|A team ranks threats by probability multiplied by financial impact. Supplier delay has a 30% chance of costing $80,000. Rework has a 60% chance of costing $35,000. Which recommendation follows the agreed rule?|Rank supplier delay first with a score of $24,000|Rank rework first with a score of $21,000|Rank supplier delay first with a score of $80,000|Rank rework first with a score of $35,000|Supplier delay scores 0.30 × $80,000 = $24,000. Rework scores 0.60 × $35,000 = $21,000. Probability alone would reverse the ranking.
+Resources|tools-techniques/interpersonal-and-team-skills/nominal-group|In a workshop, junior engineers tend to endorse the director’s first suggestion. The facilitator wants independent ideas and equal influence on the final ranking. How should the session run?|Write ideas silently, share in rounds, clarify the proposals, then vote equally|Discuss the director’s idea, invite alternatives, then ask the director to rank them|Collect written ideas, vote immediately, then discuss the winning proposal|Debate each idea as it is shared, then weight votes by technical seniority|The nominal group technique separates idea generation, sharing, clarification and voting. Early debate can bias contributions, while voting before clarification risks misunderstanding.
+Governance|tools-techniques/integrated-change-control|A customer requests a new reporting feature. Engineering says the feature fits the existing budget, and the customer wants work to start tomorrow. What should the project manager do before a decision?|Assess effects across scope, schedule, resources, risk, finances and stakeholders|Approve the feature within the cost allowance and review its effects at the next checkpoint|Ask engineering to update the schedule baseline and submit the revised dates for approval|Defer the feature to the next phase because the current scope is already approved|Integrated change control considers effects across the project before approval, rejection or deferral. Staying within budget settles only one part of that analysis.
+Schedule|tools-techniques/schedule-compression|A project must finish earlier with the same scope. Additional staff are unavailable. Two sequential critical-path activities could overlap if the second team receives partial designs. What should the manager evaluate?|Fast tracking, including the risk of rework if the designs change|Crashing, by transferring partial designs between the two teams|Resource leveling, by delaying the second activity until design completion|Crashing, by increasing the number of people assigned to both activities|Fast tracking overlaps sequential work and can increase quality risks. Crashing requires additional resources that can actually shorten the work.
+Stakeholders|processes/stakeholders/monitor-communications|Reports arrive on time, yet operations managers say they cannot use them to make staffing decisions. The project manager needs to determine whether the reporting approach works. What should happen first?|Compare the information managers need with what the reports actually provide|Increase the report frequency and track the number of messages delivered|Move all reports to a shared dashboard and record view counts|Ask the sponsor to remind managers to read each weekly report|Monitoring communications checks whether information needs are met. Timely delivery and readership figures alone cannot establish whether the content supports decisions.
+Risk|processes/risk/implement-risk-responses|A team agreed to reduce supply risk by qualifying a second vendor. Funding and the response plan are approved. At the next review, the qualification work has yet to start. What should the project manager prioritize?|Have the assigned team carry out the agreed qualification work|Repeat the initial risk identification workshop with procurement|Reopen the response strategy decision to compare all options again|Track supplier delivery dates until the original vendor misses a shipment|Once a response is confirmed, implementation puts it into effect. Tracking exposure alone leaves the approved mitigation undone.
+Finance|tools-techniques/parametric-estimating|A contractor has reliable records showing that identical installations each take 2.5 labor hours. A new site needs 84 installations, with no setup overhead. Which estimate and method are appropriate?|210 labor hours using parametric estimating|210 labor hours using bottom-up estimating of separate work packages|33.6 labor hours using parametric estimating|86.5 labor hours using an analogous estimate|A linear unit rate gives 84 × 2.5 = 210 labor hours. Applying a historical rate to a quantity is parametric estimating.
+Governance|processes/governance/manage-project-knowledge|A senior technician is leaving. The troubleshooting manual is complete, but new staff still miss subtle cues the technician notices during failures. How can the project manager best preserve this expertise?|Pair the technician with successors for live diagnosis and discussion of judgment calls|Ask the technician to reformat the manual into a searchable checklist|Require successors to sign off on the existing troubleshooting procedures|Archive the technician’s previous incident reports by equipment type|The cues reflect tacit knowledge developed through experience. Working together exposes the reasoning and context that can be difficult to capture in written records.
+Scope|processes/scope/develop-scope-structure|An adaptive team has elicited dozens of user stories. During reviews, sponsors struggle to see how individual stories contribute to larger deliverables. What should the team do?|Organize related stories under epics in a hierarchical backlog|Rank stories solely by their estimated implementation effort|Move the stories into the stakeholder register by requesting department|Ask sponsors to accept each story before development begins|Develop Scope Structure decomposes scope into a hierarchy. Epics and stories let an adaptive team show how individual pieces of work contribute to a larger result.
+Resources|processes/resources/monitor-and-control-resourcing|A rented crane has finished its work two weeks early. Another site needs it, and the current project continues to incur daily charges. What should the manager do?|Confirm remaining needs against actual usage and arrange release if the crane is no longer needed|Keep the crane until its planned release date to preserve the original resource calendar|Retain it until phase closure and record the early finish as a lesson learned|Revise the original resource estimate and postpone the release decision until budgeting|Monitoring and controlling resourcing includes releasing unneeded resources. Checking remaining demand first protects upcoming work while avoiding unnecessary costs.
+Risk|tools-techniques/reserve-analysis|Several identified risks have expired, but one remaining threat could now cost twice as much as estimated. The sponsor asks whether the contingency reserve is still adequate. What should the project manager do?|Compare the available contingency reserve with the exposure from remaining risks|Release the proportion of the reserve equal to the percentage of risks retired|Double the entire reserve to match the largest increase in estimated impact|Keep the initial reserve percentage until the project closes|Reserve analysis compares available reserves with remaining risk. Counting retired risks overlooks the changing exposure of the risks still open.
+Schedule|tools-techniques/critical-path-method|An activity can start as early as day 6 or as late as day 10 without moving the project finish. A specialist will now arrive on day 9. Assuming unchanged duration and dependencies, what is the effect?|The project finish holds and one day of float remains|The project finish holds and three days of float remain|The project finish slips by one day because the activity starts late|The project finish slips by three days because the early start was missed|Total float is late start minus early start, or 10 − 6 = 4 days. Starting on day 9 consumes three days, leaving one.
+Governance|processes/governance/plan-sourcing-strategy|A team has compared building a component internally with buying it. The steering committee wants a record of the choice, how it was made and the criteria for selecting a supplier. Where should this go?|The sourcing strategy plan|The resource breakdown structure|The project charter|The stakeholder engagement plan|The sourcing strategy plan records the make-or-buy decision, the method behind it and source selection criteria.
+Stakeholders|processes/stakeholders/monitor-stakeholder-engagement|Two influential departments receive the information they requested. Despite this, both have stopped joining design reviews. The sponsor asks whether the participation strategy is effective. What should the manager assess?|Compare actual participation with the involvement needed and identify adjustments|Verify the delivery logs for missed design review invitations|Measure how many design documents the team publishes each month|Recalculate the resources needed to produce the review materials|Monitoring stakeholder engagement evaluates participation and identifies changes to improve it. Delivery logs address information flow while leaving the question of involvement open.
+Finance|processes/finance/develop-budget|Work package estimates are complete and the team has documented their assumptions. The sponsor now wants an authorized cost baseline for measuring performance. What is the next step?|Aggregate the estimates through the budgeting process to establish the baseline|Use actual expenditure from the first month as the baseline for the entire project|Ask each work package owner to maintain an independent baseline without consolidation|Update the revenue forecast and use it as the cost baseline|Develop Budget aggregates activity or work package estimates into an authorized cost baseline. Revenue forecasts and actual expenditures serve different purposes.
+Risk|processes/risk/monitor-risks|A mitigation has been operating for three months. Recent results suggest that exposure is unchanged, and the workaround may have introduced a new dependency. What should the manager do?|Evaluate the response’s effectiveness and assess the new dependency as a potential risk|Close the original risk because all response tasks were completed|Continue the response unchanged until the original risk materializes|Record the dependency for the closing review and focus on the original threat|Monitor Risks covers response effectiveness, tracking existing risks and identifying and analyzing new ones. Completing tasks alone does not demonstrate reduced exposure.
+Resources|processes/resources/acquire-resources|A functional manager cannot release the specialist promised for a regulated installation. A contractor may be available, but eligibility restrictions apply. What should the project manager do next?|Negotiate availability and evaluate alternatives against the applicable restrictions|Book the contractor immediately and verify eligibility when work begins|Keep the original assignment and wait for the installation date to confirm availability|Remove the regulated work from the schedule to free the remaining team|Acquire Resources involves negotiating with providers and addressing resource unavailability. Alternatives need to satisfy legal and other restrictions before assignment.
+Scope|processes/scope/monitor-and-control-scope|During an iteration review, an engineer demonstrates an extra feature that was never requested. The customer likes it, but the team is unsure whether it fits the approved scope. What should the project manager do first?|Compare the feature with the scope baseline and identify any deviation|Include the feature in the next release based on the positive reaction|Update the scope baseline to match the demonstrated product|Ask the team to estimate maintenance costs and use that figure to decide acceptance|Monitoring and controlling scope checks deliverables and changes against the scope baseline. Customer enthusiasm alone cannot establish alignment.
+Stakeholders|processes/stakeholders/plan-communications-management|Executives want a brief overview of business impact, while site leads need detailed instructions before each rollout. The project manager is designing the reporting approach. What should the manager do?|Define the content and format each group needs in the communications management plan|Issue the same technical report to both groups and vary only the delivery date|Rank both groups by influence and send detailed information only to the higher-ranked group|Ask each group to extract the information it needs from the full project plan|Communications planning tailors the form and content of information to stakeholder groups. Influence alone does not determine the level of operational detail needed.
+Governance|processes/governance/close-project-or-phase|A sponsor cancels a pilot after it delivers some useful findings but fails its commercial target. The team is needed elsewhere immediately. How should the project manager conclude the work?|Confirm what value was delivered, archive project records and release resources through closure|Keep the pilot open until the original commercial target is achieved|Release the team and postpone record retention until a replacement project starts|Treat cancellation as completion of all deliverables and report full value realization|Closure applies to unsuccessful projects too. It accounts for actual value delivered, preserves records and frees capacity for other work.
+`.trim().split('\n').map(line=>line.split('|'))
+const $=s=>document.querySelector(s), dialog=$('dialog')
+let current,answers,flags,review,questions
+function reset(){
+ current=0;answers=[];flags=new Set();review=false
+ questions=bank.map(([domain,path,prompt,correct,b,c,d,why])=>{
+  const choices=[correct,b,c,d]
+  for(let i=3;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1))
+   ;[choices[i],choices[j]]=[choices[j],choices[i]]
+  }
+  return {domain,path,prompt,correct,choices,why}
+ })
+ render()
+}
+const count=()=>answers.filter(Boolean).length
+const right=i=>answers[i]===questions[i].correct
+function sidebar(){
+ const score=questions.filter((_,i)=>right(i)).length
+ const n=questions.length
+ $('aside').innerHTML='<div class="row"><strong>'+(review?'Score':'Answered')+'</strong><b>'+(review?score:count())+' / '+n+'</b></div><progress max="'+n+'" value="'+(review?score:count())+'"></progress>'+
+ (review?'<strong>'+Math.round(score*100/n)+'%</strong> · '+(n-score)+' missed':'<small>'+flags.size+' flagged · '+(n-count())+' unanswered</small>')+
+ '<nav aria-label="Questions">'+questions.map((q,i)=>'<button data-go="'+i+'" aria-label="Question '+(i+1)+', '+(review?right(i)?'correct':'missed':answers[i]?'answered':'unanswered')+(flags.has(i)?', flagged':'')+'" class="'+(review?right(i)?'good':'bad':answers[i]?'done':'')+(current===i?' current':'')+(flags.has(i)?' mark':'')+'">'+(i+1)+'</button>').join('')+'</nav>'+
+ (review?'<small>Green indicates correct answers. Red indicates missed questions.</small>'+(score<n?'<button id="miss">Next missed question</button>':''):'<small>Answers can be changed until you submit. Review explanations and sources afterward.</small>')+
+ '<button class="primary" id="finish">'+(review?'Retake quiz':'Submit quiz')+'</button>'
+}
+function render(){
+ const q=questions[current],flag=flags.has(current),last=current===questions.length-1
+ $('section').innerHTML='<div class="row"><span class="tag">Question '+(current+1)+' of '+questions.length+'</span>'+
+ (review?'<b>'+q.domain+'</b>':'<button id="flag" class="'+(flag?'flag':'')+'" aria-pressed="'+flag+'">'+(flag?'⚑ Flagged':'⚐ Flag for review')+'</button>')+
+ '</div><h1 tabindex="-1">'+q.prompt+'</h1><small>'+(review?right(current)?'Correct':answers[current]?'Incorrect':'Unanswered':'Select one answer.')+'</small>'+
+ q.choices.map((choice,i)=>{
+ const chosen=answers[current]===choice,correct=choice===q.correct
+ return '<label class="'+(review?correct?'good':chosen?'bad':'':'')+'"><input type="radio" name="choice" value="'+i+'" '+(chosen?'checked ':'')+(review?'disabled':'')+'><b>'+'ABCD'[i]+'</b><span>'+choice+(review&&correct?' ✓ Correct answer':review&&chosen?' · Your answer':'')+'</span></label>'
+ }).join('')+
+ (review?'<div class="explain"><b>Explanation</b><p>'+q.why+'</p><a target="_blank" rel="noopener" href="../data/'+q.path+'.md">Source · '+q.path.split('/').pop().replaceAll('-',' ')+' ↗</a></div>':'')+
+ '<footer class="row"><button id="prev" '+(!current?'disabled':'')+'>← Previous</button><button class="primary" id="next">'+(last?review?'Back to first':'Submit quiz':'Next question →')+'</button></footer>'
+ sidebar()
+}
+function go(i){current=i;render();window.scrollTo(0,0);$('h1').focus({preventScroll:true})}
+function finish(){
+ $('dialog strong').textContent=review?'Start a new attempt?':'Submit your answers?'
+ $('dialog p').textContent=review?'This clears your results and shuffles the answer choices.':count()+' answered, '+flags.size+' flagged. Unanswered questions count as incorrect. You can review all explanations after submission.'
+ $('dialog .primary').textContent=review?'Retake quiz':'Submit quiz'
+ dialog.returnValue='';dialog.showModal()
+}
+dialog.onclose=()=>{
+ if(dialog.returnValue!=='ok')return
+ if(review){reset();window.scrollTo(0,0)}
+ else{review=true;go(0)
+ $('section').insertAdjacentHTML('afterbegin','<p role="status"><strong>Score · '+questions.filter((_,i)=>right(i)).length+' / '+questions.length+'</strong> · Review your answers</p>')}
+}
+document.onchange=e=>{
+ if(e.target.name==='choice'&&!review){answers[current]=questions[current].choices[+e.target.value];sidebar()}
+}
+document.onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.go!==undefined)go(+b.dataset.go)
+ if(b.id==='prev')go(current-1)
+ if(b.id==='next')current===questions.length-1&&!review?finish():go((current+1)%questions.length)
+ if(b.id==='flag'){flags.has(current)?flags.delete(current):flags.add(current);render();$('#flag').focus()}
+ if(b.id==='finish')finish()
+ if(b.id==='miss'){
+  let i=current
+  do{i=(i+1)%questions.length}while(right(i))
+  go(i)
+ }
+}
+reset()
+</script>
+</html>
