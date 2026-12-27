@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Process Atlas · PMBOK 8</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#19283e;font:14px Arial,sans-serif;height:100dvh;display:flex;flex-direction:column;background:#f6f8fc}
+button,input{font:inherit;color:inherit}button{background:white;border:0;cursor:pointer;border-radius:8px}button:hover{background:#edf2fc}svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,nav,footer,.row,.domain,.bar{display:flex;align-items:center;gap:10px}
+header{padding:15px 2%;background:white;border-bottom:1px solid #dae1ec}
+strong{font-size:20px;letter-spacing:-.7px}#logo{background:#324fde;color:white;border-radius:10px;padding:8px}#logo svg{width:23px;height:23px}
+small,.meta{color:#607088;font-size:12px}
+header small{border-left:1px solid #dae1ec;padding:4px 12px}
+label{margin-left:auto;display:flex;align-items:center;border:1px solid #d5deeb;background:#f8faff;border-radius:9px;padding:9px 12px;width:min(34vw,390px);color:#586782}
+input{border:0;outline:none;background:none;width:100%;margin-left:7px;font-size:14px}label:focus-within{outline:2px solid #4968db}
+kbd{border:1px solid #dae1ec;border-radius:4px;padding:1px 5px;background:white}
+#library,footer,#fit{border:1px solid #d9e0eb;padding:9px 13px;font-weight:600;background:white}
+#library svg,#fit svg{margin-right:7px}
+nav{padding:14px 2%;overflow:auto;flex:none;white-space:nowrap;gap:5px}
+nav b{margin-right:auto;font-size:17px;letter-spacing:-.4px}nav button{display:flex;align-items:center;gap:7px;padding:8px 11px;background:transparent;font-size:13px;color:#42536a}
+nav button.active{background:#223651;color:white}i{display:inline-block;background:var(--c);height:8px;width:8px;border-radius:50%;flex:none}
+main{flex:1;overflow:auto;background:radial-gradient(#d5dce8 .85px,transparent 1px) 0 0/17px 17px;border-top:1px solid #e1e6ef}
+#map{display:grid;grid-template-columns:repeat(7,1fr);gap:1.15em;padding:1.6em 2% 6em;min-width:89em;font-size:14px}
+.domain{color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 20%,white);font-size:1.03em;font-weight:700;padding:.9em .75em;gap:.45em;border-radius:.75em}
+.domain svg{width:1.35em;height:1.35em}.domain span{margin-left:auto;font-size:.85em;background:#ffffffa8;padding:.2em .42em;border-radius:.45em}
+.node{display:block;width:100%;position:relative;text-align:left;padding:.8em .87em;margin-top:1.05em;line-height:1.27;font-weight:600;letter-spacing:-.015em;border:1px solid #ced8e6;border-radius:.72em;box-shadow:0 2px 4px #2135520a}
+.node:before{content:'';position:absolute;bottom:100%;left:50%;height:1.13em;border-left:2px solid #bcc9da}
+.node:hover,.node.selected{border-color:#4964dd;box-shadow:0 0 0 2px #4964dd29;background:white}
+.node span{display:flex;align-items:center;gap:.52em;font-size:.79em;letter-spacing:0;font-weight:400;color:#52637b;margin-top:.6em}
+.node i{height:.68em;width:.68em}
+footer{position:fixed;bottom:16px;left:2%;border-radius:11px;padding:4px;box-shadow:0 3px 14px #26385712;font-size:13px;gap:2px}
+footer button{padding:8px}#zoom{width:48px;text-align:center}#fit{border:0;border-left:1px solid #dee5ee;border-radius:0;padding:5px 12px}#fit:hover,#library:hover{background:#eef3ff}
+aside{position:fixed;right:0;top:0;height:100%;width:min(480px,100%);background:white;box-shadow:-8px 0 40px #14274b24;display:flex;flex-direction:column}
+[hidden]{display:none!important}.bar{padding:14px 18px;border-bottom:1px solid #dae1ec;font-weight:bold}.bar button{padding:7px}.close{margin-left:auto}
+article{overflow:auto;padding:24px;line-height:1.55;overflow-wrap:anywhere}
+h1{font-size:25px;line-height:1.2;letter-spacing:-.6px;margin:8px 0 16px}
+h2,h3{font-size:16px;margin:24px 0 8px}p,li{color:#44536a}ul{padding-left:22px}
+.row{width:100%;text-align:left;border-bottom:1px solid #e6ebf2;padding:10px 6px;border-radius:4px;line-height:1.35}
+.row svg{margin-left:auto;width:15px;color:#74839a}.row small{display:block;margin-top:3px}
+summary{cursor:pointer;background:#eff3fb;border-radius:7px;padding:11px;font-weight:bold;margin:12px 0 4px}summary span{float:right;color:#50618a}
+#query{border:1px solid #cad5e6;border-radius:8px;margin:0;padding:12px}
+@media(max-width:850px){header small,kbd,nav b,#library span{display:none}header{gap:6px}label{flex:1}#library svg{margin:0}strong{font-size:16px}nav{padding:8px}#map{padding-left:14px}}
+
+@media(min-width:851px){
+.node{padding:.75em .65em .75em 1.7em;min-height:3.95em;margin-top:.85em}
+.node:before{height:.94em}
+.node span{position:absolute;left:.88em;top:50%;transform:translateY(-50%);margin:0;font-size:1em}
+.node em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#map{padding-top:1.2em;padding-bottom:4.7em}
+}
+</style>
+<header><div id="logo"></div><strong>Process Atlas</strong><small>PMBOK® Guide · 8th Edition</small>
+<label id="search"></label><button id="library"></button></header>
+<nav></nav><main><div id="map"></div></main>
+<footer><button id="minus" aria-label="Zoom out"></button><span id="zoom"></span><button id="plus" aria-label="Zoom in"></button><button id="fit"></button></footer>
+<aside hidden></aside>
+<script>
+const db=__DATA__;
+const $=s=>document.querySelector(s), panel=$('aside'), all=Object.values(db)
+const phases=['All processes','Initiating','Planning','Executing','Monitoring & Controlling','Closing']
+const colors=['','#159778','#4474ee','#9855d7','#dc8416','#d34b76']
+const domains=[
+['Governance','#354fba','#e3eaff','M12 2 3 6v6q1 7 9 10 8-3 9-10V6Z M8 12l3 3 5-6'],
+['Scope','#08776f','#d9f4ef','M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.1'],
+['Schedule','#7340b1','#efe5ff','M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h2m4 0h2'],
+['Finance','#21734c','#dff4e6','M3 21h18M5 17v-6h3v6m3 0V7h3v10m3 0V3h3v14'],
+['Stakeholders','#b14a26','#ffe8d9','M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-2q0-5 8-5t8 5v2M18 5q5 3 0 6m2 4q3 1 3 5'],
+['Resources','#106b99','#dcefff','M12 2 2 7l10 5 10-5ZM2 12l10 5 10-5M2 17l10 5 10-5'],
+['Risk','#b33758','#ffe2eb','M12 3 1 21h22ZM12 10v4m0 3v.2']]
+const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
+$('#logo').innerHTML=icon('M9 2h6v6H9zM2 16h6v6H2zm14 0h6v6h-6zM12 8v4M5 16v-4h14v4')
+$('#search').innerHTML=icon('M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0m-2 6 6 6')+'<input placeholder="Search processes and ITTOs…" aria-label="Search processes and ITTOs"><kbd>/</kbd>'
+$('#library').innerHTML=icon('M3 4v16M8 4v16m5-16v16m3-15 5 14')+'<span>ITTO index</span>'
+$('#minus').innerHTML=icon('M5 12h14')
+$('#plus').innerHTML=icon('M5 12h14M12 5v14')
+$('#fit').innerHTML=icon('M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6')+'Fit to screen'
+const processes=all.filter(p=>p.domain).sort((a,b)=>a.phase-b.phase||Number(/^Plan /.test(b.name))-Number(/^Plan /.test(a.name)))
+const dot=n=>'<i style="--c:'+colors[n]+'"></i>'
+let phase=0,scale=1,trail=[]
+function draw(){
+ $('nav').innerHTML='<b>Process map <small> · 40 processes</small></b>'+phases.map((s,n)=>'<button data-phase="'+n+'" class="'+(phase===n?'active':'')+'">'+(n?dot(n):'')+s+'</button>').join('')
+ $('#map').innerHTML=domains.map(([name,ink,bg,path])=>{
+ const list=processes.filter(p=>p.domain===name.toLowerCase()&&(!phase||phase===p.phase))
+ return '<section><div class="domain" style="--ink:'+ink+';--bg:'+bg+'">'+icon(path)+name+'<span>'+list.length+'</span></div>'+list.map(p=>'<button class="node" data-id="'+p.id+'">'+p.name+'<span title="'+phases[p.phase]+'">'+dot(p.phase)+'<em>'+phases[p.phase]+'</em></span></button>').join('')+'</section>'
+ }).join('')
+}
+function resize(s){
+ scale=Math.max(.35,Math.min(2,s))
+ $('#map').style.fontSize=14*scale+'px'
+ $('#zoom').textContent=Math.round(scale*100)+'%'
+}
+function fit(){
+ let low=.35,high=Math.min(1.6,$('main').clientWidth/1246)
+ for(let i=0;i<9;i++){
+   resize((low+high)/2)
+   if($('#map').offsetHeight>$('main').clientHeight)high=scale
+   else low=scale
+ }
+ resize(low)
+ $('main').scrollTo(0,0)
+}
+$('#minus').onclick=()=>resize(scale-.1)
+$('#plus').onclick=()=>resize(scale+.1)
+$('#fit').onclick=fit
+draw()
+function initialSize(){
+ if(innerWidth>850){fit();if(scale<.82)resize(.82)}
+ else resize(1)
+}
+initialSize()
+window.onresize=initialSize
+const roles=['Inputs','Tools & techniques','Outputs']
+const title=p=>p.domain?p.domain[0].toUpperCase()+p.domain.slice(1)+' · '+phases[p.phase]:p.kind||'ITTO'
+const row=(p,note='',depth=0)=>'<button class="row" data-id="'+p.id+'" style="padding-left:'+(6+16*depth)+'px">'+(p.phase?dot(p.phase):'')+'<span>'+p.name+(note?'<small>'+note+'</small>':'')+'</span>'+icon('M9 5l7 7-7 7')+'</button>'
+function section(name,list,empty=''){
+ return list.length?'<details open><summary>'+name+'<span>'+list.length+'</span></summary>'+list.join('')+'</details>':empty?'<h3>'+name+'</h3><small>'+empty+'</small>':''
+}
+function detail(p){
+ let intro='<div class="meta">'+title(p)+'</div><h1>'+p.name+'</h1>'
+ let body=p.groups&&p.body.length>750?'<details><summary>Definition</summary>'+p.body+'</details>':p.body||'<small>No definition in the source files.</small>'
+ if(p.groups)return intro+body+p.groups.map((g,i)=>section(roles[i],g.map(([key,d,u])=>row(db[key],u?'Update':'',d)))).join('')
+ let lists=[[],[],[],[]]
+ for(const proc of processes){
+ proc.groups.forEach((g,i)=>{
+ let matches=g.filter(([k])=>k===p.id||db[k].base===p.id)
+ if(matches.length)lists[i===2&&matches.every(x=>x[2])?3:i].push(row(proc,title(proc)))
+ })
+ }
+ const parents=all.filter(x=>x.children.includes(p.id))
+ if(p.base)parents.push(db[p.base])
+ return intro+(p.body.length>750?'<details><summary>Definition</summary>'+body+'</details>':body)
+ +section('Created by',lists[2],'No creating process listed.')
+ +section('Updated by',lists[3])
+ +section('Used as input',lists[0])
+ +section('Used as tool or technique',lists[1])
+ +(!lists[0].length&&!lists[1].length?'<h3>Used by</h3><small>No use listed.</small>':'')
+ +section('Includes',p.children.map(k=>row(db[k])))+section('Part of',parents.map(x=>row(x)))
+}
+const sorted=all.slice().sort((a,b)=>a.name.localeCompare(b.name))
+function results(state){
+ const term=state.query.toLowerCase().trim()
+ const list=sorted.filter(x=>(!state.index||!x.domain)&&(x.name+' '+x.id+' '+(x.domain||'')).toLowerCase().includes(term))
+ $('#results').innerHTML='<p>'+list.length+' results</p>'+list.map(x=>row(x,title(x))).join('')
+}
+function show(){
+ document.querySelectorAll('.selected').forEach(x=>x.classList.remove('selected'))
+ panel.hidden=!trail.length
+ if(panel.hidden)return
+ const state=trail.at(-1),p=db[state.key]
+ panel.innerHTML='<div class="bar">'+(trail.length>1?'<button id="back" aria-label="Back">'+icon('M20 12H4m7-7-7 7 7 7')+'</button>':'')+(p?p.domain?'Process details':'ITTO details':state.index?'ITTO index':'Search')+'<button class="close" aria-label="Close">'+icon('M5 5l14 14M5 19 19 5')+'</button></div><article>'+(p?detail(p):'<input id="query" type="search" placeholder="Search by name…" aria-label="Search by name"><div id="results"></div>')+'</article>'
+ if(!p){
+ const q=$('#query')
+ q.value=state.query
+ q.oninput=()=>{state.query=q.value;results(state)}
+ results(state)
+ q.focus()
+ }else{
+ $('.node[data-id="'+p.id+'"]')?.classList.add('selected')
+ $('.close').focus({preventScroll:true})
+ }
+ $('article').scrollTop=state.scroll||0
+}
+function start(state){trail=state?[state]:[];show()}
+$('#library').onclick=()=>start({index:true,query:''})
+$('header input').onfocus=()=>start({query:''})
+document.onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b){if(e.target.closest('main'))start();return}
+ if(b.dataset.id){
+ if(b.closest('aside'))trail.at(-1).scroll=$('article').scrollTop
+ else trail=[]
+ trail.push({key:b.dataset.id})
+ show()
+ }else if(b.dataset.phase){phase=Number(b.dataset.phase);start();draw()}
+ else if(b.id==='back'){trail.pop();show()}
+ else if(b.matches('.close'))start()
+}
+document.onkeydown=e=>{
+ if(e.key==='Escape')start()
+ if(e.key==='/'&&e.target.tagName!=='INPUT'){e.preventDefault();start({query:''})}
+}
+</script>
+</html>
