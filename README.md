@@ -10,5 +10,5 @@ You point AI to this repo and ask questions. You can also use the data to create
 
 With one-shot prompts, I created two little tools as samples how to use this.
 
-- [Process Atlas](process-atlas/index.html) lets you explore all 40 processes, look up definitions, and see which processes create, update, or use each item.
-- [Practice Quiz](quiz/index.html) lets you test your knowledge with 25 scenario-based questions, then review your answers alongside explanations and links to the source notes.
+- [Process Atlas](https://baumschubser.github.io/pmp-exam-preparation/process-atlas/) lets you explore all 40 processes, look up definitions, and see which processes create, update, or use each item.
+- [Practice Quiz](https://baumschubser.github.io/pmp-exam-preparation/quiz/) lets you test your knowledge with 25 scenario-based questions, then review your answers alongside explanations and links to the source notes.
